@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Image Gallery</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #dfcfcf;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .gallery-card {
+            background-color: rgba(54, 55, 56, 0.3);
+            padding: 20px;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            box-shadow: none;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+           
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 70vh;
+            object-fit: cover;
+        }
+
+        .slide-description {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            text-align: center;
+            font-size: 1.2em;
+            line-height: 1.6;
+            transform: translateY(100%);
+            
+        }
+
+        .slide.active .slide-description {
+            transform: translateY(0);
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            
+        }
+
+        .slider-dot.active {
+            background-color: #4CAF50;
+            transform: scale(1.2);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(76, 175, 80, 0.3);
+            border: none;
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: rgba(76, 175, 80, 0.8);
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+
+        .back-button {
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery-card">
+        <h1>About Me</h1>
+        <div class="slider-container">
+            <button class="slider-btn prev-btn">❮</button>
+            <button class="slider-btn next-btn">❯</button>
+            
+            <div class="slider">
+                <div class="slide active">
+                    <img src="me5.jpg" alt="Hobby 1">
+                    <div class="slide-description">
+                        "This was our freshmen year and our first Acquaintance Party together with our instrudor Sir Chuts. One of our
+                        favorite instructor. It was fun and enjoyable experiece of our first year Journey"
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="me4.jpg" alt="Hobby 2">
+                    <div class="slide-description">
+                        "Way back 2023. I was able to join our Intramurals and play in the 
+                        volleyball team. It was a memorable experiece competing with a big croud so intense there are 
+                        cheeres everywhere. "
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="me1.jpg" alt="Hobby 3">
+                    <div class="slide-description">
+                        "This is also in first year bonding with our class adviser. Probably this 
+                        was after our final examination."
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="me6.jpg" alt="Hobby 4">
+                    <div class="slide-description">
+                        "This was the first ALCU tournament and I was lucky to be part of the team 
+                        and play for our school. It was a great and memorable experience "
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="class.jpg" alt="Hobby 5">
+                    <div class="slide-description">
+                        "3B! Hope we all graduate soon and reach our dream together
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-nav">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="index.html" class="back-button">Back to Home</a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            // Event listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    showSlide(currentSlide);
+                });
+            });
+
+            // Auto-advance slides every 5 seconds
+            setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>

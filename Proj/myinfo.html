@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Info - Autobiography</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                        url('profile1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #dfcfcf;
+            padding: 20px;
+        }
+
+       
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+
+
+        .info-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(76, 175, 80, 0.1);
+            border-radius: 8px;
+        }
+
+        .info-label {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .info-value {
+            color: #dfcfcf;
+            font-size: 1.2em;
+            margin-left: 15px;
+        }
+
+        .back-button {
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background-color: #45a049;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <h1>Personal Information</h1>
+        
+        <div class="info-group">
+            <div class="info-label">Name</div>
+            <div class="info-value">John Lloyd D. Faburada</div>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Age</div>
+            <div class="info-value">23</div>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Gender</div>
+            <div class="info-value">Male</div>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Date of Birth</div>
+            <div class="info-value">02/28/2002</div>
+        </div>
+
+        <div class="info-group">
+            <div class="info-label">Nationality</div>
+            <div class="info-value">Filipino</div>
+        </div>
+
+    
+
+        <div class="contact-info">
+            <div class="info-group">
+                <div class="info-label">Email</div>
+                <div class="info-value">faburada.johnlloyd@llcc.edu.ph</div>
+            </div>
+
+           
+        </div>
+    </div>
+    
+    <a href="index.html" class="back-button">Back to Home</a>
+</body>
+</html>
